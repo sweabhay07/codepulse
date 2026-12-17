@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block title %}A2Z Sheet{% endblock %}
+{% block main %}
+<div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+    <div>
+        <h4 class="fw-semibold mb-1" style="letter-spacing: -0.02em;">DSA Sheet</h4>
+        <div class="text-muted">Curated LeetCode roadmap · <span class="mono text-dark">{{ solved_total }}/{{ total }}</span> solved ({{ pct }}%)</div>
+    </div>
+    <div style="min-width: 220px;">
+        <div class="progress" style="height: 8px; background: #27272a; border-radius: 99px;">
+            <div class="progress-bar" style="width: {{ pct }}%; background: #f59e0b; border-radius: 99px;"></div>
+        </div>
+    </div>
+</div>
+
+{% for topic, data in grouped.items() %}
+<div class="panel mb-3 overflow-hidden">
+    <div class="d-flex justify-content-between align-items-center px-3 py-2 sheet-topic-head">
+        <span class="fw-semibold" style="font-size: 13.5px;">{{ topic }}</span>
+        <span class="mono text-muted" style="font-size: 12px;">{{ data.solved }}/{{ data.total }}</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table cp-table mb-0">
+            <tbody>
+                {% for p in data["items"] %}
+                <tr class="{% if p.is_solved %}row-solved{% endif %}">
+                    <td style="width: 52px;">
+                        <form action="/sheet/toggle/{{ p.id }}" method="post">
+                            <button type="submit" class="tick-btn {% if p.is_solved %}is-checked{% endif %}" title="Mark solved">
+                                {% if p.is_solved %}✓{% endif %}
+                            </button>
+                        </form>
+                    </td>
+                    <td class="fw-medium {% if p.is_solved %}text-muted text-decoration-line-through{% endif %}">
+                        {{ p.title }}
+                    </td>
+                    <td style="width: 110px;">
+                        <span class="diff-tag">
+                            <span class="diff-dot {% if p.difficulty == 'Easy' %}dot-easy{% elif p.difficulty == 'Medium' %}dot-medium{% else %}dot-hard{% endif %}"></span>
+                            {{ p.difficulty }}
+                        </span>
+                    </td>
+                    <td class="text-end" style="width: 140px;">
+                        <a href="{{ p.leetcode_url }}" target="_blank" rel="noopener" class="btn-leetcode">
+                            LeetCode ↗️
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

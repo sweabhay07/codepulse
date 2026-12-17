@@ -1,0 +1,282 @@
+:root {
+    --bg: #09090b;
+    --surface: #111113;
+    --surface-hover: #18181b;
+    --border: #27272a;
+    --border-strong: #3f3f46;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --accent-yellow: #f59e0b;
+    --accent-yellow-soft: rgba(245, 158, 11, 0.12);
+    --accent-yellow-border: rgba(245, 158, 11, 0.42);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+    font-family: "JetBrains Mono", monospace;
+}
+
+/* Override Bootstrap light text utilities for dark mode */
+.text-muted {
+    color: var(--muted) !important;
+}
+.text-dark {
+    color: var(--text) !important;
+}
+
+/* Top Navbar */
+.cp-nav {
+    background: rgba(9, 9, 11, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.cp-brand {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    transition: opacity 0.18s ease;
+}
+.cp-brand:hover {
+    color: #fff;
+    opacity: 0.85;
+}
+
+.cp-nav-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.16s ease;
+}
+.cp-nav-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+.cp-nav-link:active {
+    transform: scale(0.96);
+    background: rgba(255, 255, 255, 0.14);
+}
+
+/* Panels / Dashboard Cards */
+.panel,
+.card.stat-card {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    color: var(--text) !important;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.panel:hover,
+.card.stat-card:hover {
+    border-color: var(--border-strong) !important;
+}
+
+.stat-card:active {
+    transform: scale(0.99);
+}
+
+/* Primary & Ghost Buttons */
+.btn-cp-primary {
+    background-color: #f4f4f5;
+    color: #09090b;
+    border: 1px solid #f4f4f5;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    transition: all 0.16s ease;
+}
+.btn-cp-primary:hover {
+    background-color: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+.btn-cp-primary:active {
+    transform: scale(0.95);
+}
+
+.btn-cp-ghost {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    transition: all 0.16s ease;
+}
+.btn-cp-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.45);
+}
+.btn-cp-ghost:active {
+    transform: scale(0.93);
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Tick Box on A2Z Sheet */
+.tick-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid #52525b;
+    background: rgba(255, 255, 255, 0.03);
+    color: #09090b;
+    transition: all 0.16s ease;
+}
+.tick-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+.tick-btn:active {
+    transform: scale(0.9);
+}
+.tick-btn.is-checked {
+    background: #f4f4f5;
+    border-color: #f4f4f5;
+    color: #09090b;
+}
+.tick-btn.is-checked:hover {
+    background: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+    color: #09090b;
+}
+
+/* Classy Yellow LeetCode Button */
+.btn-leetcode {
+    background: var(--accent-yellow-soft);
+    color: #fbbf24;
+    border: 1px solid var(--accent-yellow-border);
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.16s ease;
+}
+.btn-leetcode:hover {
+    background: #f59e0b;
+    color: #09090b;
+    border-color: #f59e0b;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.3);
+}
+.btn-leetcode:active {
+    transform: scale(0.95);
+}
+
+/* Tables */
+.table.cp-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text);
+    --bs-table-border-color: #1f1f23;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+}
+.cp-table thead th {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    background: #141417;
+    padding: 10px 14px;
+}
+.cp-table tbody td {
+    padding: 11px 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid #1f1f23;
+    color: var(--text);
+}
+.cp-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+.cp-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+.cp-table tbody tr.row-solved {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Topic Header on Sheet */
+.sheet-topic-head {
+    background: #16161a;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+/* Difficulty Tags */
+.diff-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+.diff-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.dot-easy { background: #22c55e; }
+.dot-medium { background: #f59e0b; }
+.dot-hard { background: #ef4444; }
+
+/* Inputs & Selects */
+.form-control, .form-select {
+    background-color: #141417 !important;
+    border: 1px solid var(--border-strong) !important;
+    color: var(--text) !important;
+    border-radius: 8px;
+    font-size: 13.5px;
+}
+.form-control::placeholder {
+    color: #71717a !important;
+}
+.form-control:focus, .form-select:focus {
+    background-color: #18181b !important;
+    border-color: #71717a !important;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(180%);
+}

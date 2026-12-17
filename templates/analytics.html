@@ -1,0 +1,105 @@
+{% extends "layout.html" %}
+{% block title %}Analytics{% endblock %}
+{% block main %}
+<div class="mb-4">
+    <h4 class="fw-semibold mb-1" style="letter-spacing: -0.02em;">Analytics</h4>
+    <div class="text-muted">Topic distribution, difficulty split, and platform breakdown.</div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-7">
+        <div class="panel p-3 h-100">
+            <div class="fw-semibold mb-3" style="font-size: 13.5px;">Problems by Topic</div>
+            {% if topic_labels %}
+                <canvas id="topicChart" height="190"></canvas>
+            {% else %}
+                <div class="text-muted py-5 text-center" style="font-size: 13px;">No logged problems yet. Add one from <a href="/add" class="text-dark">Log problem</a>.</div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="panel p-3 h-100">
+            <div class="fw-semibold mb-3" style="font-size: 13.5px;">Difficulty Split</div>
+            <canvas id="diffChart" height="220"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="panel overflow-hidden">
+    <div class="px-3 py-2" style="background: #fafafa; border-bottom: 1px solid var(--border);">
+        <span class="fw-semibold" style="font-size: 13.5px;">Platforms</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table cp-table mb-0">
+            <thead>
+                <tr>
+                    <th>Platform</th>
+                    <th class="text-end">Solved</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in platform_rows %}
+                <tr>
+                    <td class="fw-medium">{{ row["platform"] }}</td>
+                    <td class="text-end mono">{{ row["count"] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2" class="text-muted text-center py-4">No data yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const topicLabels = {{ topic_labels | tojson }};
+    const topicCounts = {{ topic_counts | tojson }};
+    const diffLabels = {{ diff_labels | tojson }};
+    const diffCounts = {{ diff_counts | tojson }};
+
+    if (document.getElementById("topicChart") && topicLabels.length) {
+        new Chart(document.getElementById("topicChart"), {
+            type: "bar",
+            data: {
+                labels: topicLabels,
+                datasets: [{
+                    data: topicCounts,
+                    backgroundColor: "#18181b",
+                    borderRadius: 4,
+                    maxBarThickness: 32
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#f4f4f5" } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    }
+
+    new Chart(document.getElementById("diffChart"), {
+        type: "doughnut",
+        data: {
+            labels: diffLabels,
+            datasets: [{
+                data: diffCounts,
+                backgroundColor: ["#16a34a", "#d97706", "#dc2626"],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            cutout: "68%",
+            plugins: {
+                legend: { position: "bottom" }
+            }
+        }
+    });
+</script>
+{% endblock %}

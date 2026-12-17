@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block title %}Register{% endblock %}
+{% block main %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card stat-card p-4">
+            <h3 class="text-center mb-3">Create CodePulse Account</h3>
+            <form action="/register" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" class="form-control" required autofocus>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" name="confirmation" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Register</button>
+            </form>
+            <p class="text-center mt-3 mb-0 small">Already registered? <a href="/login">Sign in</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

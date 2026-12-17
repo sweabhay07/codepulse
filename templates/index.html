@@ -1,0 +1,135 @@
+{% extends "layout.html" %}
+{% block title %}Overview{% endblock %}
+{% block main %}
+<div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+    <div>
+        <h4 class="fw-semibold mb-1" style="letter-spacing: -0.02em;">Problem Log</h4>
+        <div class="text-muted">Today: <span class="mono text-dark">{{ today_count }}/{{ user.daily_goal }}</span> solved</div>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <form action="/goal" method="post" class="d-flex align-items-center gap-1">
+            <input type="number" name="daily_goal" value="{{ user.daily_goal }}" min="1" max="50" class="form-control form-control-sm mono" style="width: 64px;" title="Daily target">
+            <button class="btn btn-cp-ghost btn-sm" type="submit">Save goal</button>
+        </form>
+        <a href="/add" class="btn btn-cp-primary">+ Log problem</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="panel p-3">
+            <div class="stat-label">Total solved</div>
+            <div class="stat-value mono">{{ stats.total or 0 }}</div>
+            <div class="stat-sub mono">{{ stats.easy_count or 0 }}E · {{ stats.medium_count or 0 }}M · {{ stats.hard_count or 0 }}H</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="panel p-3">
+            <div class="stat-label">Streak</div>
+            <div class="stat-value mono">{{ streak }}d</div>
+            <div class="stat-sub">Consecutive days</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="panel p-3">
+            <div class="stat-label">For review</div>
+            <div class="stat-value mono">{{ stats.revision_count or 0 }}</div>
+            <div class="stat-sub">Flagged problems</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="panel p-3">
+            <div class="stat-label">Time spent</div>
+            <div class="stat-value mono">{{ ((stats.total_minutes or 0) / 60) | round(1) }}h</div>
+            <div class="stat-sub mono">{{ stats.total_minutes or 0 }} min total</div>
+        </div>
+    </div>
+</div>
+
+<form method="get" action="/" class="panel p-3 mb-3">
+    <div class="row g-2 align-items-center">
+        <div class="col-md-4">
+            <input type="text" name="q" value="{{ search_query }}" class="form-control form-control-sm" placeholder="Search title or notes...">
+        </div>
+        <div class="col-md-3">
+            <select name="topic" class="form-select form-select-sm">
+                <option value="">All topics</option>
+                {% for t in topics %}
+                    <option value="{{ t }}" {% if topic_filter == t %}selected{% endif %}>{{ t }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="difficulty" class="form-select form-select-sm">
+                <option value="">All levels</option>
+                <option value="Easy" {% if diff_filter == 'Easy' %}selected{% endif %}>Easy</option>
+                <option value="Medium" {% if diff_filter == 'Medium' %}selected{% endif %}>Medium</option>
+                <option value="Hard" {% if diff_filter == 'Hard' %}selected{% endif %}>Hard</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-center justify-content-end gap-2">
+            <div class="form-check mb-0 me-auto">
+                <input class="form-check-input" type="checkbox" name="revision" value="1" id="revCheck" {% if rev_filter == '1' %}checked{% endif %}>
+                <label class="form-check-label text-muted" for="revCheck">Review</label>
+            </div>
+            <button type="submit" class="btn btn-cp-primary btn-sm">Apply</button>
+            <a href="/" class="btn btn-cp-ghost btn-sm">Reset</a>
+        </div>
+    </div>
+</form>
+
+<div class="panel overflow-hidden">
+    <div class="table-responsive">
+        <table class="table cp-table mb-0">
+            <thead>
+                <tr>
+                    <th>Problem</th>
+                    <th>Platform</th>
+                    <th>Topic</th>
+                    <th>Difficulty</th>
+                    <th>Time</th>
+                    <th>Notes</th>
+                    <th>Date</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if problems %}
+                    {% for p in problems %}
+                    <tr>
+                        <td class="fw-medium">{{ p.title }}</td>
+                        <td><span class="platform-tag">{{ p.platform }}</span></td>
+                        <td class="text-muted">{{ p.topic }}</td>
+                        <td>
+                            <span class="diff-tag">
+                                <span class="diff-dot {% if p.difficulty == 'Easy' %}dot-easy{% elif p.difficulty == 'Medium' %}dot-medium{% else %}dot-hard{% endif %}"></span>
+                                {{ p.difficulty }}
+                            </span>
+                        </td>
+                        <td class="mono text-muted">{{ p.time_minutes }}m</td>
+                        <td class="notes-cell text-muted" title="{{ p.notes }}">{{ p.notes or '—' }}</td>
+                        <td class="mono text-muted">{{ p.solved_date }}</td>
+                        <td class="text-end text-nowrap">
+                            <form action="/toggle_revision/{{ p.id }}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm {% if p.needs_revision %}btn-cp-primary{% else %}btn-cp-ghost{% endif %}">
+                                    {{ 'Marked' if p.needs_revision else 'Mark' }}
+                                </button>
+                            </form>
+                            <form action="/delete/{{ p.id }}" method="post" class="d-inline" onsubmit="return confirm('Delete this entry?');">
+                                <button type="submit" class="btn btn-sm btn-cp-ghost text-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center py-5 text-muted">
+                            No entries yet. Click <strong>+ Log problem</strong> to add your first one.
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

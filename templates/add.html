@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{% block title %}Log Problem{% endblock %}
+{% block main %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card stat-card p-4">
+            <h3 class="mb-3">Log Solved Problem</h3>
+            <form action="/add" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Problem Title *</label>
+                    <input type="text" name="title" class="form-control" placeholder="e.g., Longest Substring Without Repeating Characters" required autofocus>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Platform</label>
+                        <select name="platform" class="form-select">
+                            {% for pl in platforms %}
+                                <option value="{{ pl }}">{{ pl }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label">Topic</label>
+                        <select name="topic" class="form-select">
+                            {% for t in topics %}
+                                <option value="{{ t }}">{{ t }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Difficulty</label>
+                        <select name="difficulty" class="form-select">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Time Taken (Minutes)</label>
+                        <input type="number" name="time_minutes" class="form-control" value="25" min="0">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Solved Date</label>
+                        <input type="date" name="solved_date" class="form-control" value="{{ today }}">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Key Takeaway / Complexity Notes</label>
+                    <textarea name="notes" class="form-control" rows="3" placeholder="e.g., Sliding window + hash map in O(n) time and O(min(n, m)) space"></textarea>
+                </div>
+                <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox" name="needs_revision" id="revFlag">
+                    <label class="form-check-label" for="revFlag">Flag this problem for future spaced repetition review</label>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Save Problem</button>
+                    <a href="/" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
